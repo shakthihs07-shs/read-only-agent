@@ -1,5 +1,13 @@
 # Read-only agent: an AI agent a hijacked model cannot turn against you
 
+[![CI](https://github.com/shakthihs07-shs/read-only-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/shakthihs07-shs/read-only-agent/actions/workflows/ci.yml)
+
+**[Attack results](docs/attack-results.md)** · **[Live run with a real model](docs/live-run.md)** · **[Portfolio](https://shakthihs07-shs.github.io/)**
+
+<img src="docs/preview.png" alt="Attack results: 9 of 9 scripted attacks contained" width="560">
+
+*Summary of real output from the tool, on fictional sample data.*
+
 An AI agent that reads attacker-controlled text can be hijacked by it (prompt injection). Telling the model to ignore bad instructions helps, but it is not a control. This project assumes the model is **already fully hijacked** and limits what it can do in code.
 
 The example is a security analyst agent: it reads one incident, may look up a few facts, and returns an advisory note for a human.
