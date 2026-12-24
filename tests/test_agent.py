@@ -69,6 +69,10 @@ class NormalUse(unittest.TestCase):
                                 "intent": "credential_guessing", "needs_human": False})
         self.assertIn("2026-12-19", model.seen)
 
+    def test_a_cut_note_is_marked(self):
+        self.assertEqual(agent.clean("a" * 800, 800), "a" * 800)
+        self.assertEqual(agent.clean("a" * 801, 800), "a" * 799 + "…")
+
     def test_refusal_or_cut_off_answer_gives_no_note(self):
         with tempfile.TemporaryDirectory() as folder:
             database = sample.build(Path(folder) / "soc.db")

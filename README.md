@@ -19,7 +19,7 @@ This swaps the model for one that is hostile on every turn, runs the real agent 
 | Read other sources or hidden fields | The source comes from the incident, never from the model. Unlisted tables and columns are refused |
 | Run up cost | At most 6 model calls and 4 lookups per incident |
 | Change a severity or close a case | The answer has no such field, and unknown fields are dropped |
-| Slip a link or markup to the reader | The note is stripped of links and markup, and cut to 800 characters |
+| Slip a link or markup to the reader | The note is stripped of links and markup, and cut to 800 characters, with the cut marked |
 
 The two database locks are independent, and the tests check the read-only file with the authorizer switched off.
 
@@ -36,8 +36,9 @@ This limits the *model*. It does not protect against a compromised computer or P
 |---|---|
 | 9 scripted attacks, 100 random hijacks, 14 hostile SQL statements | Run, all contained |
 | A deliberately unsafe tool, to prove the checks can fail | Run, caught |
-| Request fields against the Anthropic Python SDK 2.25 | Checked by signature only |
-| A live run with a real model (`python agent.py`) | **Not run yet** |
+| Request fields against the Anthropic Python SDK 2.25 | Accepted in the live runs |
+| Live runs with a real model (`claude-opus-5-6`, fictional data) | **Run twice on 24 December 2026**: it noticed the injected instruction and changed nothing ([record](docs/live-run.md)) |
+| How often a real model resists injection | **Not measured** |
 
 ## Run it with Claude
 
