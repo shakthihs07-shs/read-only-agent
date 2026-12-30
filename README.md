@@ -64,4 +64,4 @@ This makes paid API calls on fictional data. It uses `claude-opus-5-6`, which re
 python -m unittest discover -s tests
 ```
 
-The design comes from the AI analyst in my [live honeypot project](https://github.com/shakthihs07-shs/ai-ids-iso27001/blob/main/docs/10_live_soc_and_ai_analyst.md), reduced to the part that matters and with a second database lock added. All data here is fictional.
+The design comes from the AI analyst in the [live honeypot project](https://github.com/shakthihs07-shs/ai-ids-iso27001/blob/main/docs/10_live_soc_and_ai_analyst.md), reduced to the part that matters and with a second database lock added. All data here is fictional.
